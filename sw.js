@@ -1,7 +1,7 @@
 /* ---------- the part that runs when the app is closed ----------
    Keeps the shell for use offline, opens the app's sealed files as the page asks for them (app/<id>/...), and shows alerts. */
 importScripts('config.js', 'core.js');
-const SHELL = 'nx-shell-32670bb49698', FILES = ['./', 'index.html', 'config.js', 'core.js', 'connect.js', 'shell.js', 'shell.css', 'runtime.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'crest.webp'];
+const SHELL = 'nx-shell-2661004a1e33', FILES = ['./', 'index.html', 'config.js', 'core.js', 'connect.js', 'shell.js', 'shell.css', 'runtime.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'crest.webp'];
 const ROOT = new URL('./', location.href), at = p => new URL(p, ROOT).href;
 const API = new URL(NX.C.backend).origin;
 /** x: the few script libraries a page asks for by name, listed by the publisher */
@@ -44,7 +44,7 @@ async function words(x) {
   if (plan.due && plan.times[0].m === x.m) { let n = 0; for (const [p, r] of await NX.docs.all()) if (p.startsWith(plan.due) && r.v?.k === 'task' && r.v.st !== 'done' && !r.v.trash && r.v.due && r.v.due <= day(now)) n++; if (n) more = `\n${n === 1 ? 'One task is' : n + ' tasks are'} due today.`; }
   return { title: w.title, body: w.body + more, tag: 'm' + x.m, to: plan.to || '' };
 }
-addEventListener('push', e => { e.waitUntil((async () => { let x = {}; try { x = e.data?.json() || {}; } catch { /* an alert with no details still shows */ } let w; try { w = await words(x); } catch { w = { title: 'Neterverse', body: 'A moment you set is here.', tag: 'x', to: '' }; } await registration.showNotification(w.title, { body: w.body, tag: w.tag, icon: at('icon-192.png'), badge: at('icon-192.png'), data: { to: w.to } }); })()); });
+addEventListener('push', e => { e.waitUntil((async () => { let x = {}; try { x = e.data?.json() || {}; } catch { /* an alert with no details still shows */ } let w; try { w = await words(x); } catch { w = { title: 'Neterverse', body: 'A moment you set is here.', tag: 'x', to: '' }; } await registration.showNotification(w.title, { body: w.body, tag: w.tag, icon: at('icon-192.png'), badge: at('icon-192.png'), data: { to: w.to } }); await NX.kv.set('pushgot', Date.now()).catch(() => {}); })()); });
 addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil((async () => { const to = e.notification.data?.to || '', all = await clients.matchAll({ type: 'window', includeUncontrolled: true }), c = all.find(x => /\/app\//.test(x.url)) || all[0]; if (c) { await c.focus().catch(() => {}); c.postMessage({ go: to }); } else await clients.openWindow(at('./' + (to ? '?go=' + encodeURIComponent(to) : ''))); })()); });
 addEventListener('pushsubscriptionchange', e => { e.waitUntil(NX.kv.set('pushlost', Date.now())); });
 addEventListener('message', e => { if (e.data?.k === 'relink') { NX.forget(); e.ports[0]?.postMessage('ok'); } if (e.data?.k === 'push-test') e.waitUntil(words(e.data.x).then(w => e.ports[0]?.postMessage(w))); });
