@@ -16,7 +16,7 @@ button.pri{background:var(--gold);border-color:var(--gold);color:var(--on)}butto
 button.lnk{border:0;background:none;color:var(--mute);text-decoration:underline;text-underline-offset:3px;font-weight:400}
 a{color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
 label{font-weight:600}input{width:100%;min-height:56px;padding:10px 14px;border-radius:12px;border:1px solid #6b6045;background:#0d0d15;color:var(--ink);font:600 22px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;text-align:center}
-input::placeholder{color:#8b8371}
+input::placeholder{color:#8b8371}#code{text-transform:uppercase}#cs{text-align:center;min-height:1.5em}
 section{display:grid;gap:10px;padding:16px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--panel) 88%,transparent);scroll-margin-top:16px}
 header{display:flex;align-items:center;gap:12px}header h1{flex:1;font-size:26px}header button{width:auto;min-height:44px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}

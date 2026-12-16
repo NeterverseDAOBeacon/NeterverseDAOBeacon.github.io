@@ -1,7 +1,7 @@
 /* ---------- the part that runs when the app is closed ----------
    Keeps the shell for use offline, opens the app's sealed files as the page asks for them (app/<id>/...), and shows alerts. */
 importScripts('config.js', 'core.js');
-const SHELL = 'nx-shell-981a2919c201', FILES = ['./', 'index.html', 'config.js', 'core.js', 'connect.js', 'shell.js', 'shell.css', 'runtime.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'crest.webp'];
+const SHELL = 'nx-shell-32670bb49698', FILES = ['./', 'index.html', 'config.js', 'core.js', 'connect.js', 'shell.js', 'shell.css', 'runtime.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'crest.webp'];
 const ROOT = new URL('./', location.href), at = p => new URL(p, ROOT).href;
 const API = new URL(NX.C.backend).origin;
 /** x: the few script libraries a page asks for by name, listed by the publisher */
